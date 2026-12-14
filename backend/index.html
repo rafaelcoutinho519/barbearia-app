@@ -394,6 +394,67 @@
             fill: var(--text-muted);
         }
 
+        /* ===== Destaque dos combos ===== */
+        .service-card.combo {
+            border-color: rgba(212, 175, 55, 0.65);
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.16), #131313 62%);
+            box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.12), 0 10px 28px rgba(212, 175, 55, 0.16);
+        }
+
+        .service-card.combo::before {
+            opacity: 1;
+            width: 4px;
+        }
+
+        .service-card.combo:hover {
+            border-color: var(--gold);
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.24), #171717 62%);
+            box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.25), 0 14px 34px rgba(212, 175, 55, 0.26);
+        }
+
+        .service-card.combo .combo-tag {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            color: #1a1405;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 4px 12px 4px 14px;
+            border-radius: 0 12px 0 10px;
+        }
+
+        .service-card.combo .price-tag {
+            background: rgba(212, 175, 55, 0.22);
+            border-color: rgba(212, 175, 55, 0.6);
+            color: #fff3c4;
+        }
+
+        /* brilho que passa pelo card de tempos em tempos */
+        .service-card.combo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(100deg, transparent, rgba(255, 236, 170, 0.14), transparent);
+            transform: translateX(-130%) skewX(-12deg);
+            animation: combo-shine 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes combo-shine {
+            0%, 62% { transform: translateX(-130%) skewX(-12deg); }
+            100%    { transform: translateX(330%) skewX(-12deg); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .service-card.combo::after { animation: none; display: none; }
+        }
+
         .profissionais-section {
             position: relative;
             background: linear-gradient(rgba(12, 12, 12, 0.85), rgba(12, 12, 12, 0.92)), url('Fundoprofissional.jpg') no-repeat center center;
@@ -1177,7 +1238,8 @@
                 </div>
             </div>
 
-            <div class="service-card" onclick="selectServiceAndSchedule('Cabelo + Barba + Sobrancelha')">
+            <div class="service-card combo" onclick="selectServiceAndSchedule('Cabelo + Barba + Sobrancelha')">
+                <span class="combo-tag">Combo</span>
                 <h4>Cabelo + Barba + Sobrancelha</h4>
                 <div class="service-footer">
                     <span class="price-tag">R$ 40,00</span>
@@ -1233,7 +1295,8 @@
                 </div>
             </div>
 
-            <div class="service-card" onclick="selectServiceAndSchedule('Pezinho + Barba + Sobrancelha')">
+            <div class="service-card combo" onclick="selectServiceAndSchedule('Pezinho + Barba + Sobrancelha')">
+                <span class="combo-tag">Combo</span>
                 <h4>Pezinho + Barba + Sobrancelha</h4>
                 <div class="service-footer">
                     <span class="price-tag">R$ 20,00</span>
