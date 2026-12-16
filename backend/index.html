@@ -2134,8 +2134,9 @@
                 endMinute = (dayOfWeek >= 1 && dayOfWeek <= 4) ? 30 : 0;
             }
 
-            let currentHour = 9;
-            let currentMinute = 0;
+            // Início do expediente: 09:00 para todos; Dorgivan começa 08:20
+            let currentHour = (proName === "Dorgivan") ? 8 : 9;
+            let currentMinute = (proName === "Dorgivan") ? 20 : 0;
 
             while (true) {
                 let hStr = String(currentHour).padStart(2, '0');
