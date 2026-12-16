@@ -117,9 +117,12 @@ function gerarHorarios(diaSemana, nomeBarbeiro) {
     else if (nomeBarbeiro === 'Karlos') fim = 19 * 60; // Karlos: último horário 19:00, todos os dias
     else fim = (diaSemana >= 1 && diaSemana <= 4) ? 19 * 60 + 30 : 20 * 60;
 
+    // Início do expediente: 09:00 para todos; Dorgivan começa 08:20 (todos os dias que trabalha)
+    const inicio = (nomeBarbeiro === 'Dorgivan') ? 8 * 60 + 20 : 9 * 60;
+
     const bloqueados = HORARIOS_BLOQUEADOS[nomeBarbeiro] || [];
     const lista = [];
-    for (let m = 9 * 60; m <= fim; m += 40) {
+    for (let m = inicio; m <= fim; m += 40) {
         const hh = String(Math.floor(m / 60)).padStart(2, '0');
         const mm = String(m % 60).padStart(2, '0');
         const h = `${hh}:${mm}`;
